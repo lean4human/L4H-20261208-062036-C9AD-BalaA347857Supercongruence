@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 0 all ordinary factorials equal 1.",
+      "clause": "factorial-ratio",
+      "conclusion": "The ordinary and Gamma factorial ratios are multiplied.",
+      "definitions": "The ordinary factorials are (6m)!, (3m)! and (2m)!. The two denominator factorials are multiplied before real division.",
+      "dependencies": "OEIS A347857 %N and Mathlib Nat.factorial.",
+      "hypotheses": "No parity condition applies to m.",
+      "nonvacuity": "The ordinary factorial denominator is positive at every index.",
+      "quantifiers": "The sequence is defined for every nonnegative integer index m.",
+      "scope_and_credit": "The coefficients identify A347857. The even subsequence is A295435.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an odd index both fractional factorials are half-integer factorials. At m = 0 both Gamma arguments are 1.",
+      "clause": "gamma-convention",
+      "conclusion": "The Gamma value at the first argument is divided by the Gamma value at the second.",
+      "definitions": "The real inputs are 1+3m/2 and 1+5m/2. The cast precedes division by 2.",
+      "dependencies": "OEIS A347857 %C and Mathlib Real.Gamma.",
+      "hypotheses": "Both Gamma arguments are at least 1.",
+      "nonvacuity": "The denominator Gamma value is positive on this domain.",
+      "quantifiers": "The Gamma convention applies to every sequence index.",
+      "scope_and_credit": "Bala gives the Gamma convention in the early OEIS revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower prime is 5. The case k = 1 has predecessor exponent 0.",
+      "clause": "prime-and-levels",
+      "conclusion": "The implication gives the stated relation for each admissible triple.",
+      "definitions": "The binders are natural numbers. Nat.Prime imposes primality.",
+      "dependencies": "OEIS A347857 %F and Mathlib Nat.Prime.",
+      "hypotheses": "The assumptions are exactly p prime, 5 ≤ p, 0 < n and 0 < k.",
+      "nonvacuity": "The hypotheses admit p = 5, n = 5 and k = 1.",
+      "quantifiers": "All primes p at least 5 and all positive n and k are quantified.",
+      "scope_and_credit": "Bala’s 2021 revision includes bases divisible by p and both index parities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the indices are np and n, with modulus p³.",
+      "clause": "integer-supercongruence",
+      "conclusion": "Int.ModEq with modulus p^(3k) is equivalent to integer divisibility of the difference, with either sign.",
+      "definitions": "The witnesses equal the real values a(n p^k) and a(n p^(k−1)) after casting.",
+      "dependencies": "OEIS A347857 %F, Mathlib Int.modEq_iff_dvd and the fixed TrureTuring integrality result.",
+      "hypotheses": "The positivity of k ensures k − 1 is the ordinary predecessor.",
+      "nonvacuity": "The fixed TrureTuring integrality theorem supplies both exact witnesses.",
+      "quantifiers": "Each admissible triple has two exact integer witnesses.",
+      "scope_and_credit": "Blanco Gómez Corollary 1.4(a) and Table 1 give the full written result. Corollary 1.5 supplies integrality. Zudilin Theorem 3 at q = 1 gives k = 1 on even base indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4726a31f5bf33fded5fd78267b5dee4dc97fd2e26ad0e06828d904234846f030",
+  "repository": "lean4human/L4H-20261208-062036-C9AD-BalaA347857Supercongruence",
+  "reviewer_operation": "site-review-IkFvIVwIriwRzdD1UscQH5Pvy_nutczu2Mu8i3CAOd0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, bilingual publication and Lean target agree with the exact Gamma factorial ratio and quantifiers in Bala’s OEIS A347857 revision 2 and internal snapshot 16. The target has the two natural indices and integer modulus p^(3k) in the original %F. Blanco Gómez proves the whole claim in Corollary 1.4(a) with the A347857 row of Table 1 and integrality from Corollary 1.5. The independently compiled TrureTuring declaration supplies integer values. The full modulus bound remains unformalized in the checked sources.",
+  "source_digest": "5614e63d1d0d94cd44b1d41999dd2dca709f07edeb1a5866cc35e1c74a9fd49d",
+  "target_id": "proposition"
+}
