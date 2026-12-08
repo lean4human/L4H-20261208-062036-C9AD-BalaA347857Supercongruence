@@ -24,6 +24,30 @@
           "value": "这条同余比较相邻两个素数幂层级的数列项，每提高一个层级，要求的整除模数就乘以 p³。它也适用于奇数起始下标，此时所比较的两项都含有半整数阶乘。"
         }
       },
+      "review": {
+        "boundary_cases": "The formula is defined at m = 0 and gives 1. The compared indices are positive. The case k = 1 uses p^0 and modulus p³. Odd n keeps both indices odd.",
+        "correspondence": {
+          "conclusion": "Two integers give the exact sequence values at np^k and np^(k−1). Their difference is divisible by p^(3k).",
+          "correspondence": "The defining expression matches %N and %C. Int.ModEq is integer divisibility of the signed difference. The strict bound on k makes k − 1 the predecessor in %F.",
+          "definitions": "The three ordinary natural factorials are cast before real division. The fractional factorials are Gamma at 1+3m/2 and 1+5m/2 over the reals.",
+          "hypotheses": "The binders p, n and k are natural numbers. The hypotheses say that p is a prime at least 5 and n and k are positive.",
+          "reviewer": "site-review-IkFvIVwIriwRzdD1UscQH5Pvy_nutczu2Mu8i3CAOd0",
+          "scope": "The entire A347857 congruence tower is represented. The integer-valuedness and generating-function algebraicity in the entry are separate assertions.",
+          "source_statement": "The factorial formula and Gamma convention are in OEIS A347857 %N and %C. The congruence is in %F of internal snapshot 16 and was added by Peter Bala in revision 2."
+        },
+        "dependencies": "I compiled the exact frozen target with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The fixed TrureTuring result at 6a75e45ffa17e072af804ba14016546336421869 checks against the same sequence term and establishes integrality.",
+        "domains": "Natural indices and prime, real Gamma values and quotients, integer witnesses and congruence.",
+        "evidence": {
+          "audit_sha256": "7ef7276d334258d62339981497c3c2b6afda0a2437eeba66748acfa85870d4f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4726a31f5bf33fded5fd78267b5dee4dc97fd2e26ad0e06828d904234846f030"
+        },
+        "nonvacuity": "Factorials and both Gamma values are positive at all sequence indices. The cited fixed integrality theorem supplies exact witnesses.",
+        "preparer": "site-publication-263ec7c3242ea2e9eac1602a9474efcb439d5efc",
+        "reviewer": "site-review-IkFvIVwIriwRzdD1UscQH5Pvy_nutczu2Mu8i3CAOd0",
+        "source_sha256": "5614e63d1d0d94cd44b1d41999dd2dca709f07edeb1a5866cc35e1c74a9fd49d",
+        "target_digest": "f0407b8729d06673b8594844aa710dcaccfabfea30c8803beb4943e45b40ee63"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "263ec7c3242ea2e9eac1602a9474efcb439d5efc",
         "sha256": "5614e63d1d0d94cd44b1d41999dd2dca709f07edeb1a5866cc35e1c74a9fd49d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f0407b8729d06673b8594844aa710dcaccfabfea30c8803beb4943e45b40ee63"
     }
   }
