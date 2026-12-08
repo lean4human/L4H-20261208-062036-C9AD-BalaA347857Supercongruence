@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-062036-C9AD-BalaA347857Supercongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $m$, define\n$$a(m)=\\frac{(6m)!}{(3m)!\\,(2m)!}\\,\\frac{\\Gamma(1+3m/2)}{\\Gamma(1+5m/2)}.$$\nShow that for every prime $p\\ge 5$ and all positive integers $n$ and $k$,\n$$a(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.$$",
+          "title": "Bala’s supercongruence conjecture for OEIS A347857",
+          "value": "The congruence relates successive prime-power indices and increases the required divisibility by a factor of p³ at each step. It applies to odd base indices as well, where both compared terms involve half-integer factorials."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $m$，定义\n$$a(m)=\\frac{(6m)!}{(3m)!\\,(2m)!}\\,\\frac{\\Gamma(1+3m/2)}{\\Gamma(1+5m/2)}.$$\n证明对每个素数 $p\\ge 5$ 以及所有正整数 $n,k$，均有\n$$a(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.$$",
+          "title": "Bala 的 OEIS A347857 超同余猜想",
+          "value": "这条同余比较相邻两个素数幂层级的数列项，每提高一个层级，要求的整除模数就乘以 p³。它也适用于奇数起始下标，此时所比较的两项都含有半整数阶乘。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A347857, internal entry, %F beginning “Conjectural congruences”. %N gives the factorial ratio, %C gives the Gamma convention, and %A credits Peter Bala, September 18, 2021. History revision #2 contains the original wording “Conjectural supercongruences”.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala formulated the conjecture in the September 18, 2021 revision of OEIS A347857. Roberto Blanco Gómez proves the full integer congruence modulo p^(3k) for all primes p ≥ 5 and all n,k ≥ 1 in Corollary 1.4(a) and Table 1 of his October 2026 Zenodo preprint (DOI 10.5281/zenodo.23426707), using Theorem 1.1 and the integrality in Corollary 1.5. Zudilin’s Theorem 3, specialized at q = 1, gives the modulo p^3 congruence for the ordinary factorial ratio A295435, which is the even subsequence of A347857.",
+        "revision": "263ec7c3242ea2e9eac1602a9474efcb439d5efc",
+        "sha256": "5614e63d1d0d94cd44b1d41999dd2dca709f07edeb1a5866cc35e1c74a9fd49d"
+      },
+      "state": "preparing",
+      "target_digest": "f0407b8729d06673b8594844aa710dcaccfabfea30c8803beb4943e45b40ee63"
+    }
+  }
 }
